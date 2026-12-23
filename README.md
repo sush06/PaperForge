@@ -23,6 +23,69 @@ These are development results from one seed. Every source contributes five views
 
 [Detailed measurements](results/README.md) · [Training configuration](configs/qlora.json) · [Evaluation code](src/paperforge/report.py)
 
+## Selected document comparisons: Tesseract vs. E4
+
+Three manually selected uploads illustrate behavior outside the synthetic development suite. These are qualitative case studies, not a representative real-world benchmark. The comparison uses the workspace's offline Tesseract.js + rules parser and E4 (Hugging Face), with one observed run per engine and document.
+
+| Document | Tesseract fields populated | E4 fields populated | Tesseract elapsed | E4 elapsed |
+|---|---:|---:|---:|---:|
+| Business Agency · service invoice | 0/6 | 4/6 | 1.25 s | 10.07 s |
+| PetSmart · retail receipt | 3/6 | 5/6 | 2.28 s | 9.75 s |
+| DHL Express · customs invoice | 1/6 | 6/6 | 3.39 s | 11.97 s |
+| **Total / mean** | **4/18 (22.2%)** | **15/18 (83.3%)** | **2.31 s** | **10.60 s** |
+
+Field coverage counts nonempty outputs, not correct values. Missing fields can be correct abstentions; populated fields can be incorrect. Elapsed times are those displayed by the workspace, not controlled model-only latency measurements.
+
+<details open>
+<summary><strong>1. Business Agency — recovering fields from a service invoice</strong></summary>
+
+| Field | Document reference | Tesseract | E4 |
+|---|---|---|---|
+| Vendor | Business Agency | Missing | Missing |
+| Invoice number | Redacted | Missing | Matches reference |
+| Invoice date | 2026-07-16 | Missing | 2026-07-16 |
+| Subtotal | 1,800.00 USD | Missing | 1,800.00 |
+| Tax | 0.00 USD | Missing | Missing |
+| Total | 1,800.00 USD | Missing | 1,800.00 |
+
+E4 recovered four correct values where the workspace OCR parser produced none. Its raw output omitted both vendor and explicit zero tax: 4/4 returned values were correct, but only 4/6 reference fields were recovered.
+
+</details>
+
+<details open>
+<summary><strong>2. PetSmart — monetary precision on a retail receipt</strong></summary>
+
+| Field | Document reference | Tesseract | E4 |
+|---|---|---|---|
+| Vendor | PetSmart | Missing | PetSmart |
+| Invoice number | Not visible | Missing | Missing |
+| Invoice date | Not visible | Missing | 2023-12-25 (unsupported) |
+| Subtotal | 17.98 USD | 1,758.00 | 17.98 |
+| Tax | 1.08 USD | 108.00 | 1.08 |
+| Total charged | 0.00 USD | 0.00 | 0.00 |
+
+E4 corrected both monetary parsing errors and recovered the vendor while preserving the explicit zero total charged. Both engines correctly omitted the absent invoice number. E4 nevertheless returned a date not supported by the supplied receipt; this illustrates why a populated field needs verification.
+
+</details>
+
+<details open>
+<summary><strong>3. DHL Express — dense layout with repeated identifiers and customs charges</strong></summary>
+
+| Field | Document reference | Tesseract | E4 |
+|---|---|---|---|
+| Vendor | DHL Express (India) Pvt. Ltd. | Missing | Matches reference |
+| Invoice number | Redacted | Missing | Matches reference |
+| Invoice date | 2017-01-19 | Missing | 2017-01-19 |
+| Subtotal | No explicit subtotal | Missing | 2,548.00 (unsupported as subtotal) |
+| Tax | Nonzero (service tax 418.00 INR plus other charges) | Missing | 0.00 (incorrect) |
+| Total payable | 2,548.00 INR | 2,548.00 | 2,548.00 |
+
+E4 distinguished the vendor, invoice number and issue date despite multiple identifiers. Both engines recovered the payable amount numerically. The tax breakdown was not extracted correctly, and the workspace's USD display is unsuitable for this INR invoice. Currency is outside the current six-field schema; this example probes behavior beyond the supported USD workflow.
+
+</details>
+
+The three examples show improved extraction coverage with E4, alongside higher observed elapsed time and remaining issues with unsupported values, missing visible fields and non-USD invoices. Raw invoices and screenshots are not published because they contain private customer and payment information; identifiers in these transcriptions are redacted.
+
 ## Run the workspace
 
 Use Python 3.11+, uv and Node 22.12+ from the repository root.
