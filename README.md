@@ -33,7 +33,8 @@ npm run build --prefix web
 uv run --locked --extra app uvicorn paperforge.app:app --host 127.0.0.1 --port 8064
 ```
 
-Open [localhost:8064](http://127.0.0.1:8064). Try the sample or an English USD invoice in PNG, JPEG or single-page PDF format. The upload limit is 10 MB and the image limit is 20 megapixels. Green checks indicate populated values. Review amounts before exporting.
+Open [Demo](http://127.0.0.1:8064). 
+Try the sample or an English USD invoice in PNG, JPEG or single-page PDF format. The upload limit is 10 MB and the image limit is 20 megapixels. Green checks indicate populated values. Review amounts before exporting.
 
 The default engine runs Tesseract.js locally with bundled English data and a rules parser. It differs from the native Tesseract baseline. The API keeps no invoice database. GPU inference uses a temporary PNG. Keep the server bound to localhost.
 
