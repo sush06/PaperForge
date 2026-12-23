@@ -6,10 +6,11 @@ test('review, upload, export and compare', async({page,request}, info)=>{
   test.setTimeout(90000)
   const url='http://127.0.0.1:8064'
   await page.goto(url)
+  await page.getByRole('button',{name:'Use offline OCR'}).click()
   const vendor=page.getByLabel('Vendor',{exact:true})
   await expect(vendor).toHaveValue('Fieldwork Studio',{timeout:30000})
   await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true})
-  const input=page.locator('input[type=file]')
+  const input=page.locator('input[accept*="application/pdf"]')
   const buffer=await (await request.get(url+'/api/sample')).body()
   await input.setInputFiles({name:'upload.png',mimeType:'image/png',buffer})
   await expect(page.getByText('upload.png')).toBeVisible()

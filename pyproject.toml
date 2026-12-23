@@ -15,6 +15,7 @@ paperforge = "paperforge.cli:main"
 app = [
     "fastapi>=0.168.4",
     "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
     "pypdfium2>=5.16.0",
     "uvicorn>=0.58.0",
 ]

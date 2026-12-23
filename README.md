@@ -1,5 +1,9 @@
 # PaperForge
 
+[Try E4 on Hugging Face](https://huggingface.co/spaces/sushr06/PaperForge) · [Run in Colab](https://colab.research.google.com/github/sush06/PaperForge/blob/main/E4.ipynb) · [Model weights](https://huggingface.co/sushr06/PaperForge-E4) · [Benchmark results](results/README.md)
+
+Start with a synthetic sample. Only upload non-sensitive invoices to hosted services.
+
 PaperForge extracts six fields from invoices and measures how well a small vision-language model handles damaged scans and missing information. The local workspace lets you review an invoice beside the extracted values, make corrections and export JSON or CSV.
 
 ![Invoice review with a synthetic example](assets/workspace.png)
@@ -33,9 +37,11 @@ npm run build --prefix web
 uv run --locked --extra app uvicorn paperforge.app:app --host 127.0.0.1 --port 8064
 ```
 
+Hosted requests use anonymous quota by default. To use your own quota, run `uv run --locked --extra app hf auth login` with a read token. In PowerShell, set `$env:PAPERFORGE_HF_LOGIN = "1"` before starting the server with the command above and append `--no-proxy-headers`. Keep the server on localhost. This lets local users spend your quota. The server sends the token only to the PaperForge Space. Unset the variable and restart to return to anonymous access.
+
 Open [localhost:8064](http://127.0.0.1:8064). Try the sample or an English USD invoice in PNG, JPEG or single-page PDF format. The upload limit is 10 MB and the image limit is 20 megapixels. Green checks indicate populated values. Review amounts before exporting.
 
-The default engine runs Tesseract.js locally with bundled English data and a rules parser. It differs from the native Tesseract baseline. The API keeps no invoice database. GPU inference uses a temporary PNG. Keep the server bound to localhost.
+The workspace selects local E4 when configured. Otherwise, **Send to E4** sends a rendered PNG to the [PaperForge Space](https://huggingface.co/spaces/sushr06/PaperForge) for that request. Hugging Face temporarily stores uploads and results. Use only non-sensitive invoices. If the Space is busy, retry or choose **Use offline OCR**. Offline OCR runs Tesseract.js locally with bundled English data and a rules parser. It differs from the native Tesseract baseline. The API keeps no invoice database. GPU inference uses a temporary PNG. Keep the server bound to localhost.
 
 The comparison examples pair live OCR with saved E4 predictions for the same synthetic pages. For live GPU inference, install the app and GPU dependencies in the same environment and set PAPERFORGE_CUDA=1 before starting the server. Set PAPERFORGE_ADAPTER to the E4 adapter directory if it differs from runs/train-E4/adapter. Weights download on first use. Trained adapters and raw invoices are excluded from this repository.
 

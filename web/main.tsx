@@ -8,10 +8,10 @@ import './style.css'
 type Fields=Record<string,string>
 type Score={micro_f1:number,document_exact_match:number,p50_s:number}
 type Result={overall:Score,conditions:Record<string,Score>,visible:{recall:number},hidden:{unsupported_rate:number}}
-type Status={engines:string[],results:Record<string,Result>,revision:string}
+type Status={engines:string[],results:Record<string,Result>,revision:string,hosted:boolean}
 type Output={fields:Fields,preview:string,seconds:number,digest:string,alternative?:Fields,source?:'saved'|'live'|'imported'}
 const names:Fields={vendor:'Vendor',invoice_id:'Invoice number',date:'Invoice date',subtotal:'Subtotal',tax:'Tax',total:'Total'}
-const engines:Fields={ocr:'Tesseract OCR',compare:'OCR + E4',base:'Qwen3-VL · Base',e4:'Qwen3-VL · E4'}
+const engines:Fields={space:'E4 (Hugging Face)',ocr:'Tesseract OCR (offline)',compare:'OCR + E4',base:'Qwen3-VL · Base',e4:'E4 (local GPU)'}
 const examples:Fields={clean:'Clean',blur:'Blurred',resolution:'Low resolution',missing:'Missing ID',covered:'Covered ID'}
 const runs=['Base model','Clean training','Mixed training','Scaled training','Abstention','Layout diversity']
 const conditions:Fields={'clean/0':'Clean','blur/3':'Heavy blur','resolution/3':'Low resolution','missing/1':'Missing fields','covered/1':'Covered fields'}
@@ -35,16 +35,21 @@ function Bench({results}:{results:Status['results']}){
 function Lab({available,revision}:{available:string[],revision:string}){
  const [example,setExample]=useState(''),[importError,setImportError]=useState('')
  const importInput=useRef<HTMLInputElement>(null)
- const [file,setFile]=useState<File>(), [engine,setEngine]=useState('ocr'), [data,setData]=useState<Output>(), [fields,setFields]=useState<Fields>({})
+ const preferred=available.includes('e4')?'e4':'space'
+ const [pending,setPending]=useState(false)
+ const [file,setFile]=useState<File>(), [engine,setEngine]=useState(preferred), [data,setData]=useState<Output>(), [fields,setFields]=useState<Fields>({})
  const [error,setError]=useState(''),[busy,setBusy]=useState(false),[zoom,setZoom]=useState(100),[drag,setDrag]=useState(false)
  const input=useRef<HTMLInputElement>(null),task=useRef(0)
- async function run(f?:File,id=engine,kind=''){
+ async function run(f?:File,id=example?preferred:engine,kind='',confirmed=false){
    const token=++task.current
+   setPending(false)
    setExample(kind);setImportError('')
    setError('');setBusy(true);setZoom(100);setFields({});setData(undefined);setFile(f);setEngine(id)
    try{
      if(f&&f.size>10485760)throw Error('Choose a file up to 10 MB.')
-     const r=kind?await fetch('/api/examples/'+kind):await fetch('/api/extract?engine='+id,{method:'POST',body:f??await (await fetch('/api/sample')).blob()})
+     if(id==='space'&&!confirmed){setPending(true);return}
+     const headers:Record<string,string>=id==='space'?{'X-PaperForge-Consent':'send-page'}:{}
+     const r=kind?await fetch('/api/examples/'+kind):await fetch('/api/extract?engine='+id,{method:'POST',headers,body:f??await (await fetch('/api/sample')).blob()})
      const result=await r.json()
      if(!r.ok)throw Error(result.detail||'Could not process this file.')
      if(task.current===token){setData(result);setFields(result.fields)}
@@ -84,11 +89,15 @@ function Lab({available,revision}:{available:string[],revision:string}){
  <section className={'preview '+(drag?'drag':'')} onDragOver={e=>{e.preventDefault();setDrag(true)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDrag(false)}} onDrop={e=>{e.preventDefault();setDrag(false);if(e.dataTransfer.files[0])run(e.dataTransfer.files[0])}}>
  <div className="row toolbar"><div className="flex items-center gap-2 min-w-0"><FileText className="text-indigo-600"/><b className="truncate">{file?.name||examples[example]||'Fieldwork Studio.png'}</b>{!file&&<small>Sample</small>}</div>
  <div className="flex items-center"><button aria-label="Zoom out" disabled={zoom<=50} onClick={()=>setZoom(zoom-25)}><Minus/></button>{zoom}%<button aria-label="Zoom in" disabled={zoom>=225} onClick={()=>setZoom(zoom+25)}><Plus/></button><button aria-label="Fit page" onClick={()=>setZoom(100)}><Scan/></button></div></div>
- <div className="canvas">{data?<img style={{width:zoom+'%',height:zoom+'%'}} src={data.preview} alt="Invoice page"/>:<div className="empty">{busy?<><LoaderCircle className="animate-spin"/>Reading invoice…</>:<button onClick={()=>input.current?.click()}>Choose another file</button>}</div>}</div>
+ <div className="canvas">{data?<img style={{width:zoom+'%',height:zoom+'%'}} src={data.preview} alt="Invoice page"/>:<div className="empty">{busy?<><LoaderCircle className="animate-spin"/>Reading invoice…</>:pending&&!file?<img src="/api/sample" alt="Synthetic invoice sample" style={{maxWidth:'100%',maxHeight:'100%'}}/>:<button onClick={()=>input.current?.click()}>Choose another file</button>}</div>}</div>
  <button className="drop" onClick={()=>input.current?.click()}><Upload/>Drop or browse · PDF, PNG, JPG · 1 page, up to 10 MB</button>
  {drag&&<div className="overlay">Drop invoice here</div>}</section>
  <section className="review"><div className="row"><h2>Extracted fields</h2><span className="badge" aria-live="polite">{busy?'Reading…':edited?'Edited':count+' / 6 found'}</span></div>
- <div className="engine"><Layers3/><select aria-label="Extraction engine" value={engine} disabled={busy||!!example} onChange={e=>run(file,e.target.value)}>{Object.entries(engines).map(([k,v])=><option value={k} key={k} disabled={!available.includes(k)}>{v}{!available.includes(k)?' · GPU required':''}</option>)}</select><ChevronDown/>{data&&<span><Clock3/>{data.seconds.toFixed(2)} s</span>}</div>
+ <div className="engine"><Layers3/><select aria-label="Extraction engine" value={engine} disabled={!!example} onChange={e=>run(file,e.target.value)}>{Object.entries(engines).map(([k,v])=><option value={k} key={k} disabled={!available.includes(k)}>{v}{!available.includes(k)?' · GPU required':''}</option>)}</select><ChevronDown/>{data&&<span><Clock3/>{data.seconds.toFixed(2)} s</span>}</div>
+ {pending&&<div className="transfer">
+ <p>Send {file?.name||'the synthetic sample'} as a rendered page to PaperForge E4 on Hugging Face? The service temporarily stores uploads and results. Only send non-sensitive documents.</p>
+ <div className="flex gap-2 flex-wrap"><button className="primary" onClick={()=>run(file,'space','',true)}>Send to E4</button>
+ <button onClick={()=>run(file,'ocr')}>Use offline OCR</button></div></div>}
  {data&&engine==='ocr'&&!example&&<details className="transfer"><summary>Run E4 in Colab</summary>
  <p>Export this PNG, run it in the private E4 notebook, then import the JSON here. Only upload invoices you can share with Google Colab.</p>
  <div className="flex gap-2"><a download="invoice.png" href={data.preview}>Export PNG</a><button onClick={()=>importInput.current?.click()}>Import E4 JSON</button></div>
@@ -114,7 +123,8 @@ function App(){
  useEffect(()=>{fetch('/api/status').then(r=>r.json()).then(setStatus).catch(()=>setFailed(true))},[])
  return <><header><div className="shell"><strong><svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#5046dc"/><path d="M9 8h19l-4 6H9zm0 8h14l-4 6H9zm0 8h8l-8 6z" fill="white"/></svg>PaperForge</strong>
  <nav><button aria-pressed={!bench} onClick={()=>setBench(false)}><ScanLine/>Workspace</button><button aria-pressed={bench} onClick={()=>setBench(true)}><ChartNoAxesColumn/>Benchmarks</button></nav>
- <span className="privacy"><ShieldCheck/>Local processing</span></div></header>
+ <span className="privacy"><ShieldCheck/>{status?.hosted?'Hugging Face processing':status?'Local workspace':'Connecting'}</span></div></header>
+ {status?.hosted&&<div className="shell"><p role="status">Invoices are sent to this Hugging Face Space. Only upload documents you have permission to process here.</p></div>}
  <main className="shell">{failed?<p>API unavailable. Start the PaperForge server and refresh.</p>:status?<><div hidden={bench}><Lab revision={status.revision} available={status.engines.includes('e4')?[...status.engines,'compare']:status.engines}/></div>{bench&&<Bench results={status.results}/>}</>:<p>Loading workspace…</p>}</main></>
 }
 createRoot(document.getElementById('root')!).render(<App/>)

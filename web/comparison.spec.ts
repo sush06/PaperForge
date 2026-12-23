@@ -14,6 +14,7 @@ test('saved comparison and document-bound import',async({page,request})=>{
  await expect(page.getByLabel('Vendor',{exact:true})).toHaveValue('Elm Studio')
  const data=await (await request.get(url+'/api/sample')).body()
  await page.locator('input[accept*="application/pdf"]').setInputFiles({name:'sample.png',mimeType:'image/png',buffer:data})
+ await page.getByRole('button',{name:'Use offline OCR'}).click()
  await page.getByText('Run E4 in Colab').click({timeout:30000})
  const download=page.waitForEvent('download')
  await page.getByText('Export PNG').click()

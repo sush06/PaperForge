@@ -10,6 +10,9 @@ from hashlib import sha256
 from pathlib import Path
 from threading import Lock
 
+import httpx
+from .parse import FIELDS
+
 import pypdfium2 as pdfium
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
@@ -24,9 +27,13 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB = ROOT / "web"
 ADAPTER = Path(os.getenv("PAPERFORGE_ADAPTER", ROOT / "runs/train-E4/adapter"))
 GPU = os.getenv("PAPERFORGE_CUDA") == "1"
+HOSTED = os.getenv("PAPERFORGE_HOSTED") == "1"
 lock = Lock()
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost","127.0.0.1","testserver"])
+hosts = ["localhost","127.0.0.1","testserver"]
+if HOSTED:
+    hosts.append("*.hf.space")
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
 
 def sample():
@@ -141,13 +148,73 @@ def status():
     for path in sorted((ROOT/"results/ablations").glob("E?.json")):
         r=json.loads(path.read_text(encoding="utf-8"))
         results[path.stem]={k:r[k] for k in ("conditions","overall","visible","hidden")}
-    return {"engines":engines(),"results":results,
+    return {"engines":[*engines(), "space"],"results":results,"hosted":HOSTED,
             "revision":json.loads((ROOT/"configs/qlora.json").read_text())["revision"]}
 
 
 @app.get("/api/sample")
 def example():
     return Response(png(sample()),media_type="image/png")
+
+
+def local_auth():
+    return not HOSTED and os.getenv("PAPERFORGE_HF_LOGIN") == "1"
+
+
+def space_fields(image):
+    headers = {}
+    if local_auth():
+        from huggingface_hub import get_token
+        token = get_token()
+        if not token:
+            raise HTTPException(401, "Run hf auth login on this computer or select offline OCR.")
+        headers["Authorization"] = f"Bearer {token}"
+    with httpx.Client(base_url="https://sushr06-paperforge.hf.space/gradio_api/",
+                      headers=headers, follow_redirects=False, timeout=90) as client:
+        paths = client.post("upload", files={"files": ("page.png", image, "image/png")}).raise_for_status().json()
+        page = {"path": paths[0], "meta": {"_type": "gradio.FileData"}}
+        job = client.post("call/review", json={"data": [page]}).raise_for_status().json()
+        deadline = time.monotonic() + 180
+        with client.stream("GET", "call/review/" + job["event_id"]) as response:
+            response.raise_for_status()
+            event = ""
+            for line in response.iter_lines():
+                if time.monotonic() > deadline:
+                    break
+                if line.startswith("event:"):
+                    event = line[6:].strip()
+                elif event == "complete" and line.startswith("data:"):
+                    fields = json.loads(line[5:])[1]
+                    if isinstance(fields, dict) and all(
+                        k in FIELDS and isinstance(v, str) for k, v in fields.items()
+                    ):
+                        return fields
+                    break
+                if event == "error" and line.startswith("data:"):
+                    if "quota" in line.lower() or "runs limit" in line.lower():
+                        hint = ("Try again later or use offline OCR." if headers else
+                                "Sign in on the public Space or enable local login.")
+                        raise HTTPException(429, "ZeroGPU quota reached. " + hint)
+                    break
+    raise ValueError("No valid E4 prediction")
+
+
+def hosted_result(data):
+    start = time.perf_counter()
+    with lock:
+        page = decode(data)
+        page.thumbnail((2048, 2048))
+        page.info.clear()
+        image = png(page)
+    if len(image) > 10_000_000:
+        raise HTTPException(413, "Rendered page exceeds 10 MB. Choose a smaller image.")
+    try:
+        fields = space_fields(image)
+    except (httpx.HTTPError, ValueError, IndexError, KeyError, TypeError):
+        raise HTTPException(503, "Hugging Face E4 unavailable. Retry later or select offline OCR.") from None
+    return dict(fields=fields, seconds=round(time.perf_counter() - start, 2),
+                preview="data:image/png;base64," + base64.b64encode(image).decode(),
+                digest=sha256(image).hexdigest(), engine="space")
 
 
 def process(data,engine):
@@ -190,14 +257,22 @@ def comparison_example(kind:str):
 
 @app.post("/api/extract")
 async def extract(request:Request,engine:str="ocr"):
-    if (engine if engine!="compare" else "e4") not in engines():
+    if engine == "space":
+        if local_auth() and (not request.client or request.client.host not in ("127.0.0.1", "::1")):
+            raise HTTPException(403, "Authenticated E4 is restricted to localhost.")
+        if request.headers.get("x-paperforge-consent") != "send-page":
+            raise HTTPException(403, "Confirm this upload to Hugging Face first.")
+    elif (engine if engine!="compare" else "e4") not in engines():
         raise HTTPException(422,"Engine unavailable.")
     data=bytearray()
     async for part in request.stream():
         if len(data)+len(part)>10*1024**2:
             raise HTTPException(413,"Choose a file up to 10 MB.")
         data.extend(part)
-    result=await run_in_threadpool(process,bytes(data),engine)
+    if engine == "space":
+        result = await run_in_threadpool(hosted_result, bytes(data))
+    else:
+        result = await run_in_threadpool(process, bytes(data), engine)
     return Response(json.dumps(result),media_type="application/json",headers={"Cache-Control":"no-store"})
 
 
