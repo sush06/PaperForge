@@ -27,9 +27,9 @@ These are development results from one seed. Every source contributes five views
 
 [Detailed measurements](results/README.md) · [Training configuration](configs/qlora.json) · [Evaluation code](src/paperforge/report.py)
 
-## Selected document comparisons: Tesseract vs. E4
+## Selected document comparisons: Tesseract vs. E4 
 
-Three manually selected uploads illustrate behavior outside the synthetic development suite. These are qualitative case studies, not a representative real-world benchmark. The comparison uses the workspace's offline Tesseract.js + rules parser and E4 (Hugging Face), with one observed run per engine and document.
+Three manually selected uploads illustrate behavior outside the synthetic development suite. These are qualitative case studies, not a representative real-world benchmark. The comparison uses the workspace's offline Tesseract.js + rules parser and E4 (Hugging Face), with one observed run per engine and document. [Comparison images](assets/real-comparisons)
 
 | Document | Tesseract fields populated | E4 fields populated | Tesseract elapsed | E4 elapsed |
 |---|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ E4 distinguished the vendor, invoice number and issue date despite multiple iden
 
 </details>
 
-The three examples show improved extraction coverage with E4, alongside higher observed elapsed time and remaining issues with unsupported values, missing visible fields and non-USD invoices. Raw invoices and screenshots are not published because they contain private customer and payment information; identifiers in these transcriptions are redacted.
+The three examples show improved extraction coverage with E4, alongside higher observed elapsed time and remaining issues with unsupported values, missing visible fields and non-USD invoices. Raw invoices and screenshots are not published because they contain private customer and payment information; identifiers in these transcriptions are redacted. 
 
 ## Run the workspace
 
