@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "sources": 200,
+  "paired": 20,
+  "version": 2,
+  "manifest_sha256": "001886a4c7bec42d7f64da11dfbe207383debb60247c8d53a9452896b3b3611f",
+  "qwen": {
+    "predictions": "898442a42342e03beaa56301e027f8631ff9bfeea6c40ce7aa1e95be6b7dbffd",
+    "raw": "ee4bb23bd954a47ca42069d832b29ae173dd986c2fe6dca7b77886933ae658e7"
+  },
+  "tesseract": {
+    "predictions": "8b6a550f0832fd5d9ff615ec973a2d53737d124f633bc5f0080f85f4c7697482",
+    "raw": "92d936a497600d382b95ff649053fcecad93b2011828c218fc3aacaea6cc6941"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "qwen": {
+    "overall": {
+      "documents": 560,
+      "missing_documents": 0,
+      "micro_f1": 0.9672619047619048,
+      "document_exact_match": 0.8642857142857143
+    },
+    "clean": {
+      "documents": 200,
+      "missing_documents": 0,
+      "micro_f1": 0.985,
+      "document_exact_match": 0.93
+    },
+    "sources_with_errors": 28
+  },
+  "tesseract": {
+    "overall": {
+      "documents": 560,
+      "missing_documents": 0,
+      "micro_f1": 0.7151676956449191,
+      "document_exact_match": 0.15714285714285714
+    },
+    "clean": {
+      "documents": 200,
+      "missing_documents": 0,
+      "micro_f1": 0.8081494057724957,
+      "document_exact_match": 0.23
+    },
+    "sources_with_errors": 158
+  },
+  "parser-v2": {
+    "overall": {
+      "documents": 560,
+      "missing_documents": 0,
+      "micro_f1": 0.8395757374875704,
+      "document_exact_match": 0.4875
+    },
+    "clean": {
+      "documents": 200,
+      "missing_documents": 0,
+      "micro_f1": 0.9550231189575452,
+      "document_exact_match": 0.71
+    },
+    "sources_with_errors": 73
+  }
+}

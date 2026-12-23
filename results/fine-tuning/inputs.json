@@ -1,0 +1,7 @@
+{
+  "train/manifest.jsonl": "257b37163fb68b3baf47955f96b4fcc036f194e0d00f15d32f1e24a057f45a48",
+  "validation/manifest.jsonl": "74a82e66c3f4fc7538454ec11c504632a1b13aa83ba6e3c860a8362bf8ba8558",
+  "train/E1.jsonl": "c9b72f85d5711c66fffca3b2c2a744d63e6a22ddd9d317dddc03e7b9f43f9e02",
+  "train/E2.jsonl": "06a9b30aad3daa4079f21166c18c992ff3e55936eadd093470c3903a4ef26e66",
+  "train/E3.jsonl": "7ff985fa08a46977fb0e8535f1a963d847d21f1f19a49d926a7352ecd7a48536"
+}

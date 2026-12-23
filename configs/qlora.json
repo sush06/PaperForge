@@ -1,0 +1,11 @@
+{
+  "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+  "seed": 43,
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "learning_rate": 0.0001,
+  "accumulation": 4,
+  "epochs": 1,
+  "checkpoint_every": 10
+}

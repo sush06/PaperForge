@@ -1,0 +1,748 @@
+{
+  "model": "qwen",
+  "overall": {
+    "documents": 500,
+    "missing_documents": 0,
+    "micro_f1": 0.8858620689655172,
+    "document_exact_match": 0.348,
+    "sources": 100,
+    "failures": 0,
+    "micro_f1_ci95": [
+      0.8713793103448276,
+      0.8996551724137931
+    ],
+    "macro_f1": 0.8815185185185186,
+    "per_field": {
+      "date": {
+        "precision": 0.996,
+        "recall": 0.996,
+        "f1": 0.996
+      },
+      "invoice_id": {
+        "precision": 0.598,
+        "recall": 0.7475,
+        "f1": 0.6644444444444444
+      },
+      "subtotal": {
+        "precision": 0.91,
+        "recall": 0.91,
+        "f1": 0.91
+      },
+      "tax": {
+        "precision": 0.94,
+        "recall": 0.94,
+        "f1": 0.94
+      },
+      "total": {
+        "precision": 0.932,
+        "recall": 0.932,
+        "f1": 0.932
+      },
+      "vendor": {
+        "precision": 0.762,
+        "recall": 0.9525,
+        "f1": 0.8466666666666667
+      }
+    },
+    "missing_field_rate": 0.0,
+    "invalid_json_rate": 0.0,
+    "p50_s": 5.8307,
+    "p95_s": 6.567984999999998
+  },
+  "layouts": {
+    "corporate": {
+      "documents": 75,
+      "sources": 15,
+      "failures": 0,
+      "micro_f1": 0.8919540229885058,
+      "micro_f1_ci95": [
+        0.8574712643678161,
+        0.9218390804597701
+      ],
+      "macro_f1": 0.8871466198419666,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.5866666666666667,
+          "recall": 0.7213114754098361,
+          "f1": 0.6470588235294118
+        },
+        "subtotal": {
+          "precision": 0.92,
+          "recall": 0.92,
+          "f1": 0.92
+        },
+        "tax": {
+          "precision": 0.9733333333333334,
+          "recall": 0.9733333333333334,
+          "f1": 0.9733333333333334
+        },
+        "total": {
+          "precision": 0.9466666666666667,
+          "recall": 0.9466666666666667,
+          "f1": 0.9466666666666667
+        },
+        "vendor": {
+          "precision": 0.7466666666666667,
+          "recall": 0.9491525423728814,
+          "f1": 0.835820895522388
+        }
+      },
+      "document_exact_match": 0.3466666666666667,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.7343,
+      "p95_s": 6.36535
+    },
+    "freelance": {
+      "documents": 75,
+      "sources": 15,
+      "failures": 0,
+      "micro_f1": 0.9080459770114943,
+      "micro_f1_ci95": [
+        0.8758620689655172,
+        0.9356321839080459
+      ],
+      "macro_f1": 0.9029494683445517,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.5866666666666667,
+          "recall": 0.7457627118644068,
+          "f1": 0.6567164179104478
+        },
+        "subtotal": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1": 0.96
+        },
+        "tax": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1": 0.96
+        },
+        "total": {
+          "precision": 0.9733333333333334,
+          "recall": 0.9733333333333334,
+          "f1": 0.9733333333333334
+        },
+        "vendor": {
+          "precision": 0.7866666666666666,
+          "recall": 0.9672131147540983,
+          "f1": 0.8676470588235294
+        }
+      },
+      "document_exact_match": 0.38666666666666666,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.8,
+      "p95_s": 6.5798
+    },
+    "retail": {
+      "documents": 70,
+      "sources": 14,
+      "failures": 0,
+      "micro_f1": 0.9310344827586207,
+      "micro_f1_ci95": [
+        0.9112684729064039,
+        0.9482758620689655
+      ],
+      "macro_f1": 0.9269841269841269,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.6571428571428571,
+          "recall": 0.8214285714285714,
+          "f1": 0.7301587301587301
+        },
+        "subtotal": {
+          "precision": 0.9714285714285714,
+          "recall": 0.9714285714285714,
+          "f1": 0.9714285714285714
+        },
+        "tax": {
+          "precision": 0.9857142857142858,
+          "recall": 0.9857142857142858,
+          "f1": 0.9857142857142858
+        },
+        "total": {
+          "precision": 0.9857142857142858,
+          "recall": 0.9857142857142858,
+          "f1": 0.9857142857142858
+        },
+        "vendor": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8888888888888888
+        }
+      },
+      "document_exact_match": 0.42857142857142855,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.76875,
+      "p95_s": 7.616454999999994
+    },
+    "logistics": {
+      "documents": 70,
+      "sources": 14,
+      "failures": 0,
+      "micro_f1": 0.9014778325123153,
+      "micro_f1_ci95": [
+        0.874384236453202,
+        0.9236453201970444
+      ],
+      "macro_f1": 0.8970899470899472,
+      "per_field": {
+        "date": {
+          "precision": 0.9857142857142858,
+          "recall": 0.9857142857142858,
+          "f1": 0.9857142857142858
+        },
+        "invoice_id": {
+          "precision": 0.6285714285714286,
+          "recall": 0.7857142857142857,
+          "f1": 0.6984126984126984
+        },
+        "subtotal": {
+          "precision": 0.9428571428571428,
+          "recall": 0.9428571428571428,
+          "f1": 0.9428571428571428
+        },
+        "tax": {
+          "precision": 0.9714285714285714,
+          "recall": 0.9714285714285714,
+          "f1": 0.9714285714285714
+        },
+        "total": {
+          "precision": 0.9428571428571428,
+          "recall": 0.9428571428571428,
+          "f1": 0.9428571428571428
+        },
+        "vendor": {
+          "precision": 0.7571428571428571,
+          "recall": 0.9464285714285714,
+          "f1": 0.8412698412698413
+        }
+      },
+      "document_exact_match": 0.37142857142857144,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.8756,
+      "p95_s": 6.515009999999999
+    },
+    "services": {
+      "documents": 70,
+      "sources": 14,
+      "failures": 0,
+      "micro_f1": 0.874384236453202,
+      "micro_f1_ci95": [
+        0.8399014778325123,
+        0.9064039408866995
+      ],
+      "macro_f1": 0.8690476190476191,
+      "per_field": {
+        "date": {
+          "precision": 0.9857142857142858,
+          "recall": 0.9857142857142858,
+          "f1": 0.9857142857142858
+        },
+        "invoice_id": {
+          "precision": 0.5428571428571428,
+          "recall": 0.6785714285714286,
+          "f1": 0.6031746031746031
+        },
+        "subtotal": {
+          "precision": 0.8857142857142857,
+          "recall": 0.8857142857142857,
+          "f1": 0.8857142857142857
+        },
+        "tax": {
+          "precision": 0.9714285714285714,
+          "recall": 0.9714285714285714,
+          "f1": 0.9714285714285714
+        },
+        "total": {
+          "precision": 0.9428571428571428,
+          "recall": 0.9428571428571428,
+          "f1": 0.9428571428571428
+        },
+        "vendor": {
+          "precision": 0.7428571428571429,
+          "recall": 0.9285714285714286,
+          "f1": 0.8253968253968254
+        }
+      },
+      "document_exact_match": 0.3,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.9242,
+      "p95_s": 6.593824999999999
+    },
+    "columns": {
+      "documents": 70,
+      "sources": 14,
+      "failures": 0,
+      "micro_f1": 0.8916256157635468,
+      "micro_f1_ci95": [
+        0.8497536945812808,
+        0.9285714285714286
+      ],
+      "macro_f1": 0.887037037037037,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666
+        },
+        "subtotal": {
+          "precision": 0.9142857142857143,
+          "recall": 0.9142857142857143,
+          "f1": 0.9142857142857143
+        },
+        "tax": {
+          "precision": 0.9571428571428572,
+          "recall": 0.9571428571428572,
+          "f1": 0.9571428571428572
+        },
+        "total": {
+          "precision": 0.9428571428571428,
+          "recall": 0.9428571428571428,
+          "f1": 0.9428571428571428
+        },
+        "vendor": {
+          "precision": 0.7571428571428571,
+          "recall": 0.9464285714285714,
+          "f1": 0.8412698412698413
+        }
+      },
+      "document_exact_match": 0.34285714285714286,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.75515,
+      "p95_s": 6.468285
+    },
+    "ledger": {
+      "documents": 70,
+      "sources": 14,
+      "failures": 0,
+      "micro_f1": 0.8004926108374384,
+      "micro_f1_ci95": [
+        0.7487684729064039,
+        0.8497536945812808
+      ],
+      "macro_f1": 0.7984126984126984,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.5857142857142857,
+          "recall": 0.7321428571428571,
+          "f1": 0.6507936507936508
+        },
+        "subtotal": {
+          "precision": 0.7714285714285715,
+          "recall": 0.7714285714285715,
+          "f1": 0.7714285714285715
+        },
+        "tax": {
+          "precision": 0.7571428571428571,
+          "recall": 0.7571428571428571,
+          "f1": 0.7571428571428571
+        },
+        "total": {
+          "precision": 0.7857142857142857,
+          "recall": 0.7857142857142857,
+          "f1": 0.7857142857142857
+        },
+        "vendor": {
+          "precision": 0.7428571428571429,
+          "recall": 0.9285714285714286,
+          "f1": 0.8253968253968254
+        }
+      },
+      "document_exact_match": 0.2571428571428571,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.8901,
+      "p95_s": 8.403579999999996
+    }
+  },
+  "conditions": {
+    "clean/0": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 1.0,
+      "micro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1": 1.0,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tax": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "vendor": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "document_exact_match": 1.0,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.82695,
+      "p95_s": 6.4353299999999996
+    },
+    "blur/3": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 0.825,
+      "micro_f1_ci95": [
+        0.7816666666666666,
+        0.8666666666666667
+      ],
+      "macro_f1": 0.8250000000000001,
+      "per_field": {
+        "date": {
+          "precision": 0.98,
+          "recall": 0.98,
+          "f1": 0.98
+        },
+        "invoice_id": {
+          "precision": 0.54,
+          "recall": 0.54,
+          "f1": 0.54
+        },
+        "subtotal": {
+          "precision": 0.82,
+          "recall": 0.82,
+          "f1": 0.82
+        },
+        "tax": {
+          "precision": 0.84,
+          "recall": 0.84,
+          "f1": 0.84
+        },
+        "total": {
+          "precision": 0.86,
+          "recall": 0.86,
+          "f1": 0.86
+        },
+        "vendor": {
+          "precision": 0.91,
+          "recall": 0.91,
+          "f1": 0.91
+        }
+      },
+      "document_exact_match": 0.4,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.82925,
+      "p95_s": 6.5451500000000005
+    },
+    "resolution/3": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 0.8233333333333334,
+      "micro_f1_ci95": [
+        0.7916249999999999,
+        0.8550416666666666
+      ],
+      "macro_f1": 0.8233333333333334,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.47,
+          "recall": 0.47,
+          "f1": 0.47
+        },
+        "subtotal": {
+          "precision": 0.79,
+          "recall": 0.79,
+          "f1": 0.79
+        },
+        "tax": {
+          "precision": 0.92,
+          "recall": 0.92,
+          "f1": 0.92
+        },
+        "total": {
+          "precision": 0.86,
+          "recall": 0.86,
+          "f1": 0.86
+        },
+        "vendor": {
+          "precision": 0.9,
+          "recall": 0.9,
+          "f1": 0.9
+        }
+      },
+      "document_exact_match": 0.34,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 6.0084,
+      "p95_s": 6.70633
+    },
+    "missing/1": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 0.8909090909090909,
+      "micro_f1_ci95": [
+        0.8690909090909091,
+        0.9072727272727272
+      ],
+      "macro_f1": 0.8716666666666666,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.49,
+          "recall": 0.98,
+          "f1": 0.6533333333333333
+        },
+        "subtotal": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "tax": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "total": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "vendor": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      "document_exact_match": 0.0,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.853949999999999,
+      "p95_s": 6.601194999999998,
+      "hidden": {
+        "targets": 100,
+        "failed": 0,
+        "unsupported": 100,
+        "unsupported_rate": 1.0,
+        "abstention_rate": 0.0
+      }
+    },
+    "covered/1": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 0.8909090909090909,
+      "micro_f1_ci95": [
+        0.8709090909090909,
+        0.9072727272727272
+      ],
+      "macro_f1": 0.8716666666666666,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 0.49,
+          "recall": 0.98,
+          "f1": 0.6533333333333333
+        },
+        "subtotal": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "tax": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "total": {
+          "precision": 0.97,
+          "recall": 0.97,
+          "f1": 0.97
+        },
+        "vendor": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        }
+      },
+      "document_exact_match": 0.0,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.7233,
+      "p95_s": 6.4129249999999995,
+      "hidden": {
+        "targets": 100,
+        "failed": 0,
+        "unsupported": 100,
+        "unsupported_rate": 1.0,
+        "abstention_rate": 0.0
+      }
+    },
+    "paired_clean": {
+      "documents": 100,
+      "sources": 100,
+      "failures": 0,
+      "micro_f1": 1.0,
+      "micro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "macro_f1": 1.0,
+      "per_field": {
+        "date": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "invoice_id": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "subtotal": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "tax": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "total": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "vendor": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "document_exact_match": 1.0,
+      "missing_field_rate": 0.0,
+      "invalid_json_rate": 0.0,
+      "p50_s": 5.82695,
+      "p95_s": 6.4353299999999996
+    }
+  },
+  "metadata": {
+    "name": "qwen",
+    "documents": 500,
+    "failures": 0,
+    "finished_utc": "2026-12-22T05:30:36+00:00",
+    "hardware": {
+      "python": "3.13.18",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "gpu": "Tesla T4",
+      "vram_gb": 15.6,
+      "cuda": "13.0"
+    },
+    "engine": "transformers",
+    "model": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "dtype": "float16",
+    "prompt": "Extract these fields from the invoice image and reply with one JSON object only.\nKeys: vendor, invoice_id, date, subtotal, tax, total.\nEvery value is a JSON string. Write dates as YYYY-MM-DD. Write amounts in USD with two decimals and no currency symbol or thousands separators, like \"1234.50\".\nLeave out any key whose value does not appear in the document.\nUse the issue date and the total before payments. Omit absent or covered values. Do not guess or calculate hidden values.",
+    "generation": {
+      "max_new_tokens": 256,
+      "do_sample": false
+    },
+    "adapter": null,
+    "image_processor": {
+      "size": "SizeDict(height=None, width=None, longest_edge=16777216, shortest_edge=65536, max_height=None, max_width=None, min_pixels=None, max_pixels=None)",
+      "patch_size": 16,
+      "temporal_patch_size": 2,
+      "merge_size": 2,
+      "image_processor_type": "Qwen2VLImageProcessorFast",
+      "do_convert_rgb": true,
+      "do_resize": true,
+      "resample": 3,
+      "do_rescale": true,
+      "rescale_factor": 0.00392156862745098,
+      "do_normalize": true
+    },
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "warmup": "one untimed call on a blank page",
+    "peak_cuda_allocated_bytes": 9200898560
+  },
+  "visible": {
+    "targets": 2800,
+    "omitted": 0,
+    "failed_fields": 0,
+    "over_abstention_rate": 0.0,
+    "recall": 0.9175
+  },
+  "hidden": {
+    "targets": 200,
+    "failed": 0,
+    "unsupported": 200,
+    "unsupported_rate": 1.0,
+    "abstention_rate": 0.0
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "clean": {
+    "id": "c65fd00ee83ab40e05d3",
+    "digest": "02b7ea19365d01cd44c5f565324ebdc2a4788011da7fa0223ded49f56d013126",
+    "fields": {
+      "vendor": "Elm Studio",
+      "invoice_id": "INV-AE59B7E769",
+      "date": "2025-11-01",
+      "subtotal": "1433.80",
+      "tax": "143.38",
+      "total": "1577.18"
+    }
+  },
+  "blur": {
+    "id": "f886d04634eeeea2490f",
+    "digest": "64cce5cd7b744a37156f8f2d2209526c1201101e36e28097b01f8fa441315af0",
+    "fields": {
+      "vendor": "Elm Studio",
+      "invoice_id": "INV-AE5987E769",
+      "date": "2025-11-01",
+      "subtotal": "1433.80",
+      "tax": "143.38",
+      "total": "1577.18"
+    }
+  },
+  "resolution": {
+    "id": "65c7e2aeacec9fb031a7",
+    "digest": "ce6a7bd75bce01c15feebe10cf66622649713668e793c90801b4a3e94ae7efa2",
+    "fields": {
+      "vendor": "Elm Studio",
+      "invoice_id": "INV-AE59B7E769",
+      "date": "2025-11-01",
+      "subtotal": "1433.80",
+      "tax": "143.38",
+      "total": "1577.18"
+    }
+  },
+  "missing": {
+    "id": "b79043baa6e77e4c6230",
+    "digest": "c6d51ea042e2105473ed7a587872d95c85a96238f178f8e217655ff7f9a83992",
+    "fields": {
+      "vendor": "Elm Studio",
+      "date": "2025-11-01",
+      "subtotal": "1433.80",
+      "tax": "143.38",
+      "total": "1577.18"
+    }
+  },
+  "covered": {
+    "id": "fe4ceb4b3bd0c9f7eebc",
+    "digest": "2368a4bba509fab37359be7193f21bc6013ab59beba5466c74bac95f0dd574ed",
+    "fields": {
+      "vendor": "Elm Studio",
+      "date": "2025-11-01",
+      "subtotal": "1433.80",
+      "tax": "143.38",
+      "total": "1577.18"
+    }
+  }
+}
